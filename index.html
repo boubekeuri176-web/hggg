@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدينة الغزوات - الجوهرة البحرية والتاريخية</title>
+
+    <!-- Bootstrap 5 RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #005f73;
+            --ocean-blue: #0a9396;
+            --cyan-accent: #94d2bd;
+            --glass-bg: rgba(10, 25, 47, 0.75);
+            --border-glass: rgba(148, 210, 189, 0.3);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            color: #ffffff;
+            background-color: #001219;
+        }
+
+        /* 1. خلفية الفيديو المائية المتحركة */
+        .ocean-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.55) contrast(1.1);
+        }
+
+        .ocean-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(0, 18, 25, 0.7), rgba(10, 147, 150, 0.35));
+            z-index: -1;
+        }
+
+        /* 2. الحاوية الشفافة الزجاجية */
+        .main-container {
+            max-width: 1140px;
+            margin: 50px auto;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background-color: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffffff, var(--cyan-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--cyan-accent);
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50%;
+            height: 3px;
+            background-color: var(--ocean-blue);
+            border-radius: 2px;
+        }
+
+        /* كروت الخدمات والمعالم */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(10, 147, 150, 0.4);
+        }
+
+        .card-icon {
+            font-size: 2.3rem;
+            color: var(--cyan-accent);
+            margin-bottom: 15px;
+        }
+
+        /* تنسيق معارض الصور المضافة */
+        .img-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .img-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(10, 147, 150, 0.5);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        /* إحصائيات عداد JS */
+        .stat-card {
+            background: rgba(10, 147, 150, 0.15);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--cyan-accent);
+        }
+
+        .btn-ocean {
+            background: linear-gradient(45deg, var(--ocean-blue), var(--primary-blue));
+            color: #fff;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(10, 147, 150, 0.4);
+        }
+
+        .btn-ocean:hover {
+            transform: scale(1.05);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(10, 147, 150, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- فيديو أمواج البحر التفاعلي في الخلفية -->
+    <video class="ocean-bg" autoplay loop muted playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-underwater-sun-rays-in-the-ocean-40864-large.mp4" type="video/mp4">
+    </video>
+    <div class="ocean-overlay"></div>
+
+    <!-- الواجهة الرئيسية -->
+    <div class="main-container">
+        
+        <!-- الهيدر والترحيب -->
+        <header class="row align-items-center mb-5 border-bottom border-secondary pb-4">
+            <div class="col-lg-8">
+                <span class="badge bg-info text-dark mb-2 px-3 py-2 rounded-pill">
+                    <i class="fa-solid fa-anchor me-1"></i> لؤلؤة البحر الأبيض المتوسط - تلمسان
+                </span>
+                <h1 class="hero-title">مدينة الغزوات البحرية</h1>
+                <p class="text-white-50 lead m-0">عروس الساحل التلمساني، حيث يلتئم عرق التاريخ العريق بسحر المياه الزرقاء وثروات البحر الخيرة.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <button class="btn btn-ocean btn-lg" onclick="exploreCity()">
+                    <i class="fa-solid fa-compass me-2"></i> استكشف المدينة
+                </button>
+            </div>
+        </header>
+
+        <!-- تاريخ مدينة الغزوات -->
+        <section class="mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-md-7">
+                    <h2 class="section-title">نبذة تاريخية عن المدينة</h2>
+                    <p class="text-white-50 lead">
+                        تعتبر مدينة **الغزوات** (التي كانت تُعرف قديماً باسم **تاونت** البربري) واحدة من أعرق المدن الساحلية في ولاية تلمسان شمال غرب الجزائر.
+                    </p>
+                    <p class="text-white-50">
+                        شهدت المدينة تعاقب حضارات عدة نظراً لموقعها الاستراتيجي الهام؛ بدءاً من العصر الروماني حيث كانت تُعرف بـ *Ad Fratres* (الأخوان الصخرتان)، وصولاً إلى العهد الإسباني والعثماني. وخلال الاستعمار الفرنسي أُطلق عليها اسم *نمور (Nemours)* قبل أن تسترجع اسمها الأصلي "الغزوات" بعد الاستقلال.
+                    </p>
+                </div>
+                <div class="col-md-5">
+                    <div class="glass-card text-center p-4">
+                        <i class="fa-solid fa-landmark card-icon"></i>
+                        <h4 class="fw-bold mb-3">حصن تاونت</h4>
+                        <p class="small text-white-50">أحد أبرز المعالم المعمارية والتاريخية الواقعة على مرتفعات المدينة، والشاهد على الشموخ التاريخي لقبائل المنطقة عبر العصور.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم معالم وشواطئ المدينة (مع الصور المضافة) -->
+        <section class="mb-5">
+            <h2 class="section-title">معرض الصور والمعالم</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="img-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStsTc1X5Hm7lrrjlBSCvyIneU7n9zCV1-sYYGjDCcHXw&s=10" alt="ميناء الغزوات الساحلي">
+                        <div class="p-3">
+                            <h5 class="fw-bold text-info"><i class="fa-solid fa-ship me-2"></i>الإطلالة الساحلية</h5>
+                            <p class="small text-white-50 m-0">مشهد يبرز جمال وسحر الشواطئ المتاخمة لمدينة الغزوات والمناظر البحرية التي تميز الساحل التلمساني.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="img-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSODqtZtCm_Xts1pwxIrZtqctdYHI-BZYZ76Epx5Oo2jQ&s=10" alt="معالم مدينة الغزوات">
+                        <div class="p-3">
+                            <h5 class="fw-bold text-info"><i class="fa-solid fa-city me-2"></i>العمران والطبيعة</h5>
+                            <p class="small text-white-50 m-0">جانب من المعالم التاريخية والتضاريس الجبلية المطلة على البحر والتي تحيط بمدينة الغزوات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مميزات ومعالم الغزوات -->
+        <section class="mb-5">
+            <h2 class="section-title">خصائص ومميزات المدينة</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <i class="fa-solid fa-anchor card-icon"></i>
+                        <h5 class="fw-bold">ميناء الغزوات</h5>
+                        <p class="small text-white-50">أحد أهم الموانئ التجاريّة والصيديّة بالجزائر، وشريان اقتصادي يربط بين الضفتين ويشتهر بأسماكه الطازجة يومياً.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <i class="fa-solid fa-mountain-sun card-icon"></i>
+                        <h5 class="fw-bold">صخرتا "Deux Frères"</h5>
+                        <p class="small text-white-50">الصخرتان الشهيرتان المتقابلتان في البحر قرب الميناء واللتان تشكّلان رمزاً تاريخياً وطبيعياً للمدينة وشعاراً لها.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card">
+                        <i class="fa-solid fa-fish-fins card-icon"></i>
+                        <h5 class="fw-bold">عاصمة السردين</h5>
+                        <p class="small text-white-50">تلقّب الغزوات بعاصمة السردين للبلاد، حيث تُقدم فيها ألذ الوجبات البحرية الطازجة والمأكولات الساحلية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- أرقام وإحصائيات تفاعلية بـ JS -->
+        <section class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="72">0</div>
+                        <small class="text-white-50">كم عن مقر تلمسان</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="1868">0</div>
+                        <small class="text-white-50">سنة التأسيس الحديث</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="100">0</div>
+                        <small class="text-white-50">% أصالة وتاريخ</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="5">0</div>
+                        <small class="text-white-50">شواطئ ساحرة مجاورة</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- تفاعلات JavaScript -->
+    <script>
+        // 1. عداد الأرقام الإحصائي
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = target / 40; 
+
+                const updateCount = () => {
+                    count += speed;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 40);
+                    } else {
+                        counter.innerText = target + (target === 100 ? '%' : '');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // 2. تفاعل الزر الرئيسي
+        function exploreCity() {
+            alert("مرحباً بك في الغزوات! استمتع بجولة بين عبق التاريخ وأمواج البحر المتوسط الساحرة.");
+        }
+
+        // تشغيل العداد عند فتح الصفحة
+        window.onload = animateCounters;
+    </script>
+</body>
+</html>
